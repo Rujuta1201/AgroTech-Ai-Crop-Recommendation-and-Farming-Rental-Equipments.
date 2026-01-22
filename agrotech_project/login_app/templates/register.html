@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register | AgroTech</title>
+    <link rel="stylesheet" href="{% static 'dashboard/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'login_app/login.css' %}">
+</head>
+<body>
+    <div class="auth-container" style="max-width: 450px;">
+        <h2 style="color: #1b5e20; margin-bottom: 10px;">🌱 Join AgroTech</h2>
+        <p style="color: #666; margin-bottom: 20px;">Start managing your farm smarter</p>
+
+        <form method="POST" class="auth-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn-auth">Register Now</button>
+        </form>
+
+        <p style="margin-top: 20px; color: #555;">
+            Already have an account? <a href="{% url 'login' %}" style="color: #1b5e20; font-weight: bold; text-decoration: none;">Login here</a>
+        </p>
+    </div>
+</body>
+</html>

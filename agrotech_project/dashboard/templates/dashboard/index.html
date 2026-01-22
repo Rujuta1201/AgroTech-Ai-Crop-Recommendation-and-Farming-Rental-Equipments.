@@ -1,0 +1,240 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | AgroTech</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'dashboard/dashboard.css' %}">
+
+    <style>
+        /* Modern Agricultural Background with Glassmorphism Overlay */
+       /* Inside the <style> tag of index.html */
+body {
+        background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), 
+                    url('https://images.pexels.com/photos/1198507/pexels-photo-1198507.jpeg') !important;
+        background-size: cover !important;
+        background-attachment: fixed !important;
+        background-position: center !important;
+    }
+        .dashboard-wrapper { 
+            margin-top: 80px; 
+            padding: 20px 40px; 
+        }
+
+        /* Glassmorphism Card Style */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover { 
+            transform: translateY(-5px); 
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1b5e20;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        /* Market Analysis List */
+        .market-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* Spinner for Weather Loading */
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .spinner {
+            width: 24px; height: 24px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #1b6b3a;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<header class="top-nav">
+    <div class="logo">
+        <span class="logo-text">🌱 AgroTech</span>
+    </div>
+       <nav>
+        <a class="active" href="{% url 'dashboard_home' %}">
+            <i class="bi bi-grid"></i> Dashboard
+        </a>
+        
+        <a href="{% url 'soil_cam_home' %}">
+            <i class="bi bi-camera"></i> Soil Cam
+        </a>
+
+        <a href="{% url 'ai_adviser' %}" class="adviser-link">
+            <i class="bi bi-robot"></i> AI Adviser
+        </a>
+
+        <a href="{% url 'services_list' %}"><i class="bi bi-tools"></i> Services</a>
+
+        <a href="{% url 'store_home' %}">
+            <i class="bi bi-cart"></i> Shop
+        </a>
+
+        <a href="{% url 'news_feed' %}" class="news-btn">
+            <i class="bi bi-newspaper"></i> News
+        </a>
+    </nav>
+
+    <div class="profile">
+        <span class="username">{{ user }}</span>
+        <a href="{% url 'logout' %}" style="margin-left:15px; color:#c62828; text-decoration:none; font-weight:bold;">Logout</a>
+    </div>
+</header>
+
+<div class="dashboard-wrapper">
+    
+    <div style="margin-bottom: 30px;">
+        <h1 style="color: #1b5e20; text-shadow: 1px 1px 2px rgba(255,255,255,0.8);">Welcome back, {{ full_name }}</h1>
+        <p style="color: #444;">{{ last_updated }} | Current Season: <strong>{{ season }}</strong></p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px;">
+        
+        <div class="glass-card" id="weather-card" onclick="detectLocation()" style="cursor: pointer;">
+            <div class="card-title">
+                <i class="bi bi-geo-alt-fill" style="color: #0288d1;"></i>
+                <span>Weather Analysis</span>
+                <div id="loader" class="spinner"></div>
+            </div>
+            <div id="weather-init">
+                <h2 id="temp-display">24°C</h2>
+                <p id="desc-display">Click to analyze local weather conditions</p>
+            </div>
+            <div id="weather-results" style="display:none; margin-top:15px; border-top:1px solid #ddd; padding-top:10px;">
+                <p style="font-size: 0.9rem; font-weight: bold; color: #1b5e20;">Recommendations:</p>
+                <ul id="advice-list" style="font-size: 0.85rem; color: #333; padding-left: 20px;"></ul>
+            </div>
+        </div>
+
+        <div class="glass-card">
+            <div class="card-title">
+                <i class="bi bi-graph-up-arrow" style="color: #2e7d32;"></i>
+                <span>Market Watch (Live)</span>
+            </div>
+            <div class="market-list">
+                {% for item in market_prices %}
+                <div class="market-row">
+                    <span style="font-weight: 600;">{{ item.commodity }}</span>
+                    <span style="font-family: monospace;">₹{{ item.modal_price }}/q</span>
+                    <span style="font-size: 11px; color: #666;">({{ item.market }})</span>
+                </div>
+                {% empty %}
+                <p style="font-size: 0.85rem; color: #888;">No market data found.</p>
+                {% endfor %}
+            </div>
+            <p style="font-size: 0.75rem; color: #999; margin-top: 10px;">Data provided via National Market Feed.</p>
+        </div>
+
+        <div class="glass-card">
+            <div class="card-title">
+                <i class="bi bi-calendar2-check" style="color: #ef6c00;"></i>
+                <span>Seasonal Suggestions</span>
+            </div>
+            <p style="font-size: 0.9rem; margin-bottom: 15px;">Best crops for <strong>{{ season }}</strong>:</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                {% for crop in suggested_crops %}
+                <span style="background: #e8f5e9; color: #2e7d32; padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; border: 1px solid #c8e6c9;">
+                    🌿 {{ crop }}
+                </span>
+                {% endfor %}
+            </div>
+            <a href="{% url 'ai_adviser' %}" style="display:inline-block; margin-top:20px; color:#1b6b3a; text-decoration:none; font-size:0.9rem; font-weight:bold;">
+                Get Soil Analysis →
+            </a>
+        </div>
+
+        <div class="glass-card">
+            <div class="card-title">
+                <i class="bi bi-patch-check" style="color: #1b6b3a;"></i>
+                <span>Farm Stats</span>
+            </div>
+            <p style="font-size: 0.85rem; color: #666;">Current Farm Size:</p>
+            <h2 style="margin: 5px 0;">{{ farm_size }} Acres</h2>
+            
+            <form action="{% url 'update_farm_size' %}" method="POST" style="margin-top: 15px; display: flex; gap: 8px;">
+                {% csrf_token %}
+                <input type="number" step="0.1" name="farm_size" placeholder="Enter new size" required 
+                       style="flex: 1; padding: 10px; border-radius: 10px; border: 1px solid #ddd; font-size: 13px;">
+                <button type="submit" style="background: #1b6b3a; color: white; border: none; padding: 10px 18px; border-radius: 10px; cursor: pointer; font-weight: bold;">
+                    Save
+                </button>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+<script>
+async function detectLocation() {
+    const loader = document.getElementById('loader');
+    const resultsDiv = document.getElementById('weather-results');
+    const adviceList = document.getElementById('advice-list');
+
+    loader.style.display = 'inline-block';
+
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(async (position) => {
+            const lat = position.coords.latitude;
+            const lon = position.coords.longitude;
+
+            try {
+                // Fetch analysis from the get_weather view
+                const response = await fetch(`{% url 'get_weather' %}?lat=${lat}&lon=${lon}`);
+                const data = await response.json();
+
+                // Update UI with response data
+                document.getElementById('temp-display').innerText = data.temp + "°C";
+                document.getElementById('desc-display').innerText = "Detected: " + data.condition;
+                
+                adviceList.innerHTML = "";
+                data.recommendations.forEach(rec => {
+                    const li = document.createElement('li');
+                    li.innerText = rec;
+                    adviceList.appendChild(li);
+                });
+
+                resultsDiv.style.display = 'block';
+            } catch (error) {
+                console.error("Weather fetch failed:", error);
+            } finally {
+                loader.style.display = 'none';
+            }
+        }, () => {
+            alert("Please allow location access to see weather analysis.");
+            loader.style.display = 'none';
+        });
+    } else {
+        alert("Geolocation is not supported by your browser.");
+        loader.style.display = 'none';
+    }
+}
+</script>
+
+</body>
+</html>

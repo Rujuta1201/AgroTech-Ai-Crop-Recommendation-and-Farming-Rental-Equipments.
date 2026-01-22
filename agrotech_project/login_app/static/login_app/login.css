@@ -1,0 +1,86 @@
+/* login_app/static/login_app/login.css */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+body {
+    /* 1. Use the high-resolution Potato Plantation image */
+    /* Added a dark overlay (0.5) so your white login box stands out */
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                url('https://thumbs.dreamstime.com/b/potato-plantations-grow-field-vegetable-rows-farming-agriculture-landscape-agricultural-land-crops-potato-plantations-123313972.jpg') !important;
+    
+    /* 2. Critical settings to make the image visible */
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+    background-position: center center !important;
+    
+    /* 3. Layout centering */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.auth-container {
+    max-width: 400px;
+    width: 90%;
+    padding: 40px;
+    /* Glassmorphism: This makes the potato field slightly visible through the box */
+    background: rgba(255, 255, 255, 0.85) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.auth-form p {
+    margin-bottom: 15px;
+    text-align: left;
+    color: #333;
+    font-weight: 500;
+}
+
+.auth-form input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-top: 5px;
+    background: #fdfdfd;
+}
+
+.btn-auth {
+    background: #1b5e20 !important;
+    color: white !important;
+    padding: 14px;
+    width: 100%;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.btn-auth:hover {
+    background: #2e7d32 !important;
+    transform: translateY(-2px);
+}
+
+.messages, .errorlist {
+    color: #d32f2f;
+    margin-bottom: 15px;
+    list-style: none;
+    padding: 10px;
+    background: rgba(211, 47, 47, 0.1);
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}

@@ -1,0 +1,224 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+/* ===== HEADER ===== */
+.top-nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(246, 247, 211, 0.95); /* Added slight transparency */
+    backdrop-filter: blur(5px); /* Modern frosted look for header */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 40px;
+    z-index: 1000;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-text {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1b5e20;
+}
+
+nav a {
+    margin: 0 12px;
+    color: #1b5e20;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: 10px;
+    transition: 0.3s;
+    position: relative;
+}
+
+nav a:hover,
+nav a.active {
+    background: #1b5e20;
+    color: #fff;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    bottom: 4px;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: #fff;
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+nav a:hover::after {
+    width: 60%;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.username {
+    font-weight: 600;
+    color: #1b5e20;
+}
+
+.profile:hover .username {
+    text-decoration: underline;
+}
+
+.logout:hover {
+    color: #c62828;
+    transform: scale(1.15);
+    transition: 0.3s;
+}
+
+/* ===== HERO ===== */
+.hero {
+    margin-top: 80px;
+    height: 300px;
+    /* This stays here as a backup/specific hero image */
+    background: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+    url("/static/dashboard/farm.jpg") center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 -120px 120px rgba(0,0,0,0.35);
+    animation: fadeUp 1s ease;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-overlay {
+    text-align: center;
+    color: #fff;
+}
+
+.hero h1 {
+    font-size: 34px;
+    margin-bottom: 8px;
+}
+
+/* ===== GLOBAL BODY (THE FIX) ===== */
+/* Update this section in your dashboard.css */
+body {
+    min-height: 100vh;
+    background-color: transparent !important; /* Force transparency */
+    margin: 0;
+    padding: 0;
+}
+
+/* Ensure the main container doesn't have a solid background either */
+.dashboard-wrapper, .stats {
+    background: transparent !important;
+}
+/* Base Card Style */
+.card, .stat-card, .glass-card {
+    background: rgba(255, 255, 255, 0.75) !important; /* Semi-transparent white */
+    backdrop-filter: blur(12px) saturate(180%); /* THE GLASS EFFECT */
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 20px;
+    padding: 26px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.card:hover, .stat-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.15);
+}
+
+/* Shine effect on hover */
+.card::before, .stat-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.4), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+}
+
+.card:hover::before, .stat-card:hover::before {
+    opacity: 1;
+}
+
+/* Card content styles */
+.card h4 { font-size: 14px; color: #1b5e20; font-weight: 700; }
+.card h2 { font-size: 28px; margin-top: 6px; color: #333; }
+
+/* Icon Styles */
+.card .icon, .stat-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    transition: transform 0.4s ease;
+}
+
+.card:hover .icon, .stat-card:hover .stat-icon {
+    animation: pulse 0.6s ease;
+    transform: rotate(10deg) scale(1.1);
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+/* Market & Weather specific layout */
+.market-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+/* Loading Spinner */
+.spinner {
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(27, 94, 32, 0.1);
+    border-top: 3px solid #1b5e20;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ===== ADVISER BUTTON ===== */
+nav a.adviser-link {
+    border: 1.5px solid #1b5e20;
+    color: #1b5e20;
+}
+
+nav a.adviser-link:hover {
+    background: #1b5e20;
+    color: #fff;
+}
